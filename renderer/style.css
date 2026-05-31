@@ -1,0 +1,192 @@
+/* ===== 霓虹赛博朋克主题 — 提取自背景图配色 ===== */
+/*
+ * 主色调来源（图片像素占比）：
+ *   #000000 (70.9%) — 深黑背景
+ *   #00f000 (7.3%)  — 霓虹绿
+ *   #0000f0 (6.8%)  — 霓虹蓝
+ *   #f00000 (6.4%)  — 霓虹红
+ *   #00f0f0 (2.0%)  — 霓虹青
+ *   #f000f0 (1.7%)  — 霓虹洋红
+ *   #f0f000 (1.3%)  — 霓虹黄
+ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  background: #000000;
+  color: #e0e0e0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  user-select: none;
+  -webkit-app-region: drag;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  -webkit-app-region: no-drag;
+}
+
+/* ===== 模式标签 ===== */
+.mode-tabs {
+  display: flex;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 28px;
+  padding: 4px;
+  backdrop-filter: blur(10px);
+}
+
+.mode-label {
+  padding: 8px 22px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.mode-label:hover {
+  color: #999;
+}
+
+/* 工作模式激活 — 霓虹青 */
+.mode-label.work-mode.active {
+  background: #00e5e5;
+  color: #000;
+  box-shadow: 0 0 20px rgba(0, 240, 240, 0.5), 0 0 40px rgba(0, 240, 240, 0.2);
+}
+
+/* 休息模式激活 — 霓虹洋红 */
+.mode-label.break-mode.active {
+  background: #e500e5;
+  color: #000;
+  box-shadow: 0 0 20px rgba(240, 0, 240, 0.5), 0 0 40px rgba(240, 0, 240, 0.2);
+}
+
+/* ===== 圆形进度环 ===== */
+.timer-ring {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.progress-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  filter: drop-shadow(0 0 6px rgba(0, 240, 240, 0.4));
+}
+
+.progress-ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.06);
+  stroke-width: 8;
+}
+
+.progress-ring-fill {
+  fill: none;
+  stroke: #00f0f0;  /* 霓虹青 */
+  stroke-width: 8;
+  stroke-linecap: round;
+  /* circumference = 2 * PI * 90 ≈ 565.49 */
+  stroke-dasharray: 565.49;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.9s linear, stroke 0.4s ease;
+  filter: drop-shadow(0 0 8px rgba(0, 240, 240, 0.6));
+}
+
+.timer-display {
+  font-size: 48px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 2px;
+  color: #fff;
+  z-index: 1;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+.separator {
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0.3; }
+}
+
+/* ===== 按钮 ===== */
+.btn-group {
+  display: flex;
+  gap: 14px;
+}
+
+.btn {
+  border: none;
+  padding: 12px 32px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 28px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  outline: none;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+/* 主按钮 — 霓虹青 */
+.btn-primary {
+  background: #00e5e5;
+  color: #000;
+  min-width: 130px;
+  box-shadow: 0 0 15px rgba(0, 240, 240, 0.3);
+}
+
+.btn-primary:hover {
+  background: #00ffff;
+  box-shadow: 0 0 25px rgba(0, 240, 240, 0.5);
+}
+
+/* 休息模式按钮切换 — 霓虹洋红 */
+.btn-primary.break-active {
+  background: #e500e5;
+  color: #000;
+  box-shadow: 0 0 15px rgba(240, 0, 240, 0.3);
+}
+
+.btn-primary.break-active:hover {
+  background: #ff00ff;
+  box-shadow: 0 0 25px rgba(240, 0, 240, 0.5);
+}
+
+/* 重置按钮 — 霓虹风格边框 */
+.btn-outline {
+  background: transparent;
+  color: #888;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  transition: all 0.25s ease;
+}
+
+.btn-outline:hover {
+  color: #fff;
+  border-color: rgba(0, 240, 240, 0.5);
+  box-shadow: 0 0 12px rgba(0, 240, 240, 0.2);
+  background: rgba(0, 240, 240, 0.05);
+}
